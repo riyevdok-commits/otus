@@ -1,10 +1,10 @@
 ```
-R23#sh run
+ R23#sh run
 Building configuration...
 
-Current configuration : 1344 bytes
+Current configuration : 1426 bytes
 !
-! Last configuration change at 18:49:45 UTC Wed Nov 18 2026
+! Last configuration change at 19:58:56 UTC Thu Nov 19 2026
 !
 version 15.4
 service timestamps debug datetime msec
@@ -75,13 +75,16 @@ interface Ethernet0/0
  shutdown
 !
 interface Ethernet0/1
+ description LINK TO R25
  ip address 10.0.16.1 255.255.255.252
  ip router isis TRIADA
  isis network point-to-point
 !
 interface Ethernet0/2
+ description LINK TO R24
  ip address 10.0.17.1 255.255.255.252
  ip router isis TRIADA
+ isis circuit-type level-2-only
  isis network point-to-point
 !
 interface Ethernet0/3
@@ -136,4 +139,5 @@ line vty 0 4
 end
 
 R23#
+
 ```

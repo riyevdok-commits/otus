@@ -26,10 +26,16 @@ R23(config-router)#no passive-interface e0/2
 R23(config)#interface ethernet 0/1
 R23(config-if)#ip router isis TRIADA
 R23(config-if)#isis network point-to-point
+R23(config-if)#description LINK TO R25
 
 R23(config)#interface ethernet 0/2
 R23(config-if)#ip router isis TRIADA
 R23(config-if)#isis network point-to-point
+R23(config-if)#isis circuit-type level-2-only
+R23(config-if)#description LINK TO R24
+
+R23(config)#interface loopback 0
+R23(config-if)#ip router isis TRIADA
 
 ```
 
@@ -50,6 +56,8 @@ R25(config-if)#isis network point-to-point
 R25(config-if)#interface e0/2
 R25(config-if)#ip router isis TRIADA
 R25(config-if)#isis network point-to-point
+R25(config-if)#isis circuit-type level-2-only
+R25(config-if)#description LINK TO R26
 
 R25(config)#int loopback 0
 R25(config-if)#ip router isis TRIADA
@@ -68,10 +76,12 @@ R24(config-router)#no passive-interface e0/1
 R24(config-if)#interface e0/1
 R24(config-if)#ip router isis TRIADA
 R24(config-if)#isis network point-to-point
+R24(config-if)#description LINK TO R26
 
 R24(config-if)#interface e0/2
 R24(config-if)#ip router isis TRIADA
 R24(config-if)#isis network point-to-point
+R24(config-if)#description LINK TO R23
 
 R24(config)#int loopback 0
 R24(config-if)#ip router isis TRIADA
@@ -93,10 +103,12 @@ R26(config-router)#no passive-interface e0/0
 R26(config)#interface e0/0
 R26(config-if)#ip router isis TRIADA
 R26(config-if)#isis network point-to-point
+R26(config-if)#description LINK TO R24
 
 R26(config)#interface e0/2
 R26(config-if)#ip router isis TRIADA
 R26(config-if)#isis network point-to-point
+R26(config-if)#description LINK TO R25
  
 R26(config-if)#int loopback 0
 R26(config-if)#ip router isis TRIADA
