@@ -1,0 +1,133 @@
+```
+R18#sh run
+Building configuration...
+
+Current configuration : 1332 bytes
+!
+! Last configuration change at 17:30:16 UTC Fri Nov 27 2026
+!
+version 15.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R18
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 172.31.255.16 255.255.255.255
+!
+interface Ethernet0/0
+ ip address 10.0.23.1 255.255.255.252
+!
+interface Ethernet0/1
+ ip address 10.0.22.1 255.255.255.252
+!
+interface Ethernet0/2
+ ip address 10.10.20.2 255.255.255.252
+!
+interface Ethernet0/3
+ ip address 10.10.21.2 255.255.255.252
+!
+!
+router eigrp NG
+ !
+ address-family ipv4 unicast autonomous-system 1
+  !
+  af-interface Ethernet0/1
+   summary-address 192.168.44.0 255.255.254.0
+  exit-af-interface
+  !
+  topology base
+  exit-af-topology
+  network 10.0.22.0 0.0.0.3
+  network 10.0.23.0 0.0.0.3
+  eigrp router-id 172.31.255.18
+ exit-address-family
+!
+!
+router eigrp ng
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+!
+end
+
+R18#
+
+```

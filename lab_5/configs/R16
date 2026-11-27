@@ -1,0 +1,146 @@
+```
+
+R16#sh run
+Building configuration...
+
+Current configuration : 1619 bytes
+!
+! Last configuration change at 17:31:42 UTC Fri Nov 27 2026
+!
+version 15.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R16
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 172.31.255.16 255.255.255.255
+!
+interface Ethernet0/0
+ no ip address
+!
+interface Ethernet0/0.45
+ encapsulation dot1Q 45
+ ip address 192.168.45.1 255.255.255.0
+ standby 45 ip 192.168.45.254
+ standby 45 priority 110
+ standby 45 preempt
+!
+interface Ethernet0/1
+ ip address 10.0.23.2 255.255.255.252
+!
+interface Ethernet0/2
+ no ip address
+!
+interface Ethernet0/2.44
+ encapsulation dot1Q 44
+ ip address 192.168.44.2 255.255.255.0
+ standby 44 ip 192.168.44.254
+!
+interface Ethernet0/3
+ ip address 10.0.32.1 255.255.255.252
+!
+!
+router eigrp NG
+ !
+ address-family ipv4 unicast autonomous-system 1
+  !
+  af-interface Ethernet0/3
+   summary-address 0.0.0.0 0.0.0.0
+  exit-af-interface
+  !
+  topology base
+  exit-af-topology
+  network 10.0.23.0 0.0.0.3
+  network 10.0.32.0 0.0.0.3
+  network 192.168.44.0
+  network 192.168.45.0
+  eigrp router-id 172.31.255.16
+ exit-address-family
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 0.0.0.0 0.0.0.0 10.0.32.2
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+!
+end
+
+R16#
+
+```

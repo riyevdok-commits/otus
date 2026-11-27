@@ -1,0 +1,142 @@
+```
+
+R17#
+R17#sh run
+Building configuration...
+
+Current configuration : 1457 bytes
+!
+! Last configuration change at 20:11:20 UTC Wed Nov 25 2026
+!
+version 15.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R17
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 172.31.255.17 255.255.255.255
+!
+interface Ethernet0/0
+ no ip address
+!
+interface Ethernet0/0.44
+ encapsulation dot1Q 44
+ ip address 192.168.44.1 255.255.255.0
+ standby 44 ip 192.168.44.254
+ standby 44 priority 110
+ standby 44 preempt
+!
+interface Ethernet0/1
+ ip address 10.0.22.2 255.255.255.252
+!
+interface Ethernet0/2
+ no ip address
+!
+interface Ethernet0/2.45
+ encapsulation dot1Q 45
+ ip address 192.168.45.2 255.255.255.0
+ standby 45 ip 192.168.45.254
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+!
+router eigrp NG
+ !
+ address-family ipv4 unicast autonomous-system 1
+  !
+  topology base
+  exit-af-topology
+  network 10.0.22.0 0.0.0.3
+  network 192.168.44.0
+  network 192.168.45.0
+  eigrp router-id 172.31.255.17
+ exit-address-family
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+!
+end
+
+R17#
+
+```
